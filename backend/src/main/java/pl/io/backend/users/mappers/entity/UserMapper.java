@@ -21,9 +21,9 @@ public class UserMapper {
 
     public static UserEnt toEntity(User user) {
         return switch (user) {
-            case Admin a -> new AdminEnt(a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPasswordHash());
-            case Organizer a -> new OrganizerEnt(a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPasswordHash());
-            case Participant a -> new ParticipantEnt(a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPasswordHash());
+            case Admin a -> new AdminEnt(a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPassword());
+            case Organizer a -> new OrganizerEnt(a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPassword());
+            case Participant a -> new ParticipantEnt(a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPassword());
             default -> throw new IllegalArgumentException("Unknown type " + user.getClass());
         };
     }

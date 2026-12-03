@@ -1,13 +1,14 @@
 package pl.io.backend.users.models;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
-public abstract class User {
+public abstract class User implements UserDetails {
 
     private UUID id;
 
@@ -41,6 +42,8 @@ public abstract class User {
     public UUID getId() {
         return id;
     }
+
+    @Override
     public String getUsername() {
         return username;
     }
@@ -73,7 +76,8 @@ public abstract class User {
         this.email = email;
     }
 
-    public String getPasswordHash() {
+    @Override
+    public String getPassword() {
         return passwordHash;
     }
 
@@ -83,4 +87,28 @@ public abstract class User {
 
     public abstract String type();
 
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_" + type().toUpperCase()));
+    }
 }

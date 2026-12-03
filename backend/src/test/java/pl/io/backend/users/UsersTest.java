@@ -7,6 +7,7 @@ import org.springframework.web.client.RestClient;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Random;
 
 public class UsersTest {
     private final RestTestClient client = RestTestClient.bindToServer()
@@ -27,9 +28,12 @@ public class UsersTest {
 
     @Test
     public void createUserTest() {
+
+        Random r= new Random();
+
         client.post().uri("/users/")
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(userCreatePayload("username", "admin", "first", "last", "email@example.com", "password"))
+                .body(userCreatePayload("username - " + r.nextInt(1000000000), "admin", "first", "last", "email@example.com", "password"))
                 .exchange()
                 .expectStatus().isCreated()
                 .expectBody()
