@@ -1,8 +1,11 @@
 package pl.io.backend.users.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import pl.io.backend.users.api.UserInfo;
+import pl.io.backend.users.api.UserProvider;
 import pl.io.backend.users.dto.users.CreateUserRequest;
 import pl.io.backend.users.exceptions.BadRequest;
 import pl.io.backend.users.exceptions.ResourceNotFound;
@@ -14,10 +17,11 @@ import pl.io.backend.users.models.User;
 import pl.io.backend.users.repositories.UserRepository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public class UserService {
+public class UserService implements UserProvider {
 
     @Autowired
     UserRepository userRepository;
@@ -51,5 +55,33 @@ public class UserService {
         return userRepository.findAll().stream().map(UserMapper::toModel).toList();
     }
 
+    @Override
+    public Optional<UserInfo> findUser(UUID id) {
+        return userRepository.findById(id)
+                .map(UserMapper::toModel)
+                .map(UserService::toUserInfo);
+    }
 
+    @Override
+    public boolean exists(UUID id) {
+        return userRepository.existsById(id);
+    }
+
+    @Override
+    public List<UserInfo> getUsers() {
+        return findAll()
+                .stream()
+                .map(UserService::toUserInfo)
+                .toList();
+    }
+
+    private static UserInfo toUserInfo(User user) {
+        return new UserInfo(
+                user.getId(),
+                user.getUsername(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.type()
+        );
+    }
 }
