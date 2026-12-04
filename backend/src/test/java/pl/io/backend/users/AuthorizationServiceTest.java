@@ -28,7 +28,6 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class AuthorizationServiceTest {
 
-    //mockowane bo i repo i encoder nie są public
     @Mock
     private UserProvider userProvider;
 
