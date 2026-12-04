@@ -1,7 +1,6 @@
 package pl.io.backend.users.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import pl.io.backend.users.api.UserInfo;
@@ -53,6 +52,14 @@ public class UserService implements UserProvider {
 
     public List<User> findAll() {
         return userRepository.findAll().stream().map(UserMapper::toModel).toList();
+    }
+
+    public void activate(UUID id) {
+        userRepository.updateActive(id, true);
+    }
+
+    public void deactivate(UUID id) {
+        userRepository.updateActive(id, false);
     }
 
     @Override

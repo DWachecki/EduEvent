@@ -12,9 +12,9 @@ import pl.io.backend.users.models.User;
 public class UserMapper {
     public static User toModel(UserEnt user) {
         return switch (user) {
-            case AdminEnt a -> new Admin(a.getId(), a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPasswordHash());
-            case OrganizerEnt a -> new Organizer(a.getId(), a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPasswordHash());
-            case ParticipantEnt a -> new Participant(a.getId(), a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPasswordHash());
+            case AdminEnt a -> new Admin(a.getId(), a.getActive(), a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPasswordHash());
+            case OrganizerEnt a -> new Organizer(a.getId(), a.getActive(), a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPasswordHash());
+            case ParticipantEnt a -> new Participant(a.getId(), a.getActive(), a.getUsername(), a.getFirstName(), a.getLastName(), a.getEmail(), a.getPasswordHash());
             default -> throw new IllegalArgumentException("Unknown type " + user.getClass());
         };
     }

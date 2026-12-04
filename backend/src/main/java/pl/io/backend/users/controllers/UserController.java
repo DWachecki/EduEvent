@@ -25,6 +25,18 @@ public class UserController {
         return UserMapper.toDTO(userService.findById(id));
     }
 
+    @PutMapping("/{id}/activate")
+    public ResponseEntity activate(@PathVariable("id")UUID id) {
+        userService.activate(id);
+        return ResponseEntity.ok("OK");
+    }
+
+    @PutMapping("/{id}/deactivate")
+    public ResponseEntity deactivate(@PathVariable("id")UUID id) {
+        userService.deactivate(id);
+        return ResponseEntity.ok("OK");
+    }
+
     @GetMapping("/")
     List<UserResponse> getAll() {
         return userService.findAll().stream().map(UserMapper::toDTO).toList();

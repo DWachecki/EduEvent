@@ -14,6 +14,8 @@ public abstract class User implements UserDetails {
 
     private String username;
 
+    private boolean active;
+
     private String firstName;
 
     private String lastName;
@@ -22,8 +24,9 @@ public abstract class User implements UserDetails {
 
     private String passwordHash;
 
-    public User(UUID id, String username, String firstName, String lastName, String email, String passwordHash) {
+    public User(UUID id, boolean active, String username, String firstName, String lastName, String email, String passwordHash) {
         this.id = id;
+        this.active = active;
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -85,6 +88,13 @@ public abstract class User implements UserDetails {
         this.passwordHash = passwordHash;
     }
 
+    public Boolean getActive() {
+        return active;
+    }
+
+    public void setActive(Boolean active) {
+        this.active = active;
+    }
     public abstract String type();
 
     @Override
@@ -94,7 +104,7 @@ public abstract class User implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        return active;
     }
 
     @Override
@@ -104,7 +114,8 @@ public abstract class User implements UserDetails {
 
     @Override
     public boolean isAccountNonLocked() {
-        return true;
+        System.out.println(this);
+        return active;
     }
 
     @Override

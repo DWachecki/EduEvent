@@ -2,6 +2,7 @@ package pl.io.backend.users.entities;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
@@ -15,8 +16,11 @@ public abstract class UserEnt extends AbstractEntity {
     @Column(name = "id")
     private UUID id;
 
-    @Column(name = "username", nullable = false)
+    @Column(name = "username", nullable = false, unique = true)
     private String username;
+
+    @Column(name = "active", nullable = false)
+    private boolean active = true;
 
     @Column(name = "first_name")
     private String firstName;
@@ -43,6 +47,7 @@ public abstract class UserEnt extends AbstractEntity {
     public UUID getId() {
         return id;
     }
+
     public String getUsername() {
         return username;
     }
@@ -81,5 +86,18 @@ public abstract class UserEnt extends AbstractEntity {
 
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
+    }
+
+
+    public LocalDateTime getCreatedAt() {
+        return this.createdAt;
+    }
+
+    public Boolean getActive() {
+        return active;
+    }
+
+    public void setActive(Boolean active) {
+        this.active = active;
     }
 }
